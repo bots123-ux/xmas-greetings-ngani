@@ -1,0 +1,408 @@
+:root {
+  --bg-deep: #040711;
+  --bg-mid: #091224;
+  --bg-horizon: #132136;
+  --gold: #f5d08a;
+  --amber: #e6a855;
+  --ash: #b8c2d1;
+  --frost: #f3f7fc;
+  --rose-gold: #e8b4a6;
+  --glass-bg: rgba(10, 18, 34, 0.52);
+  --glass-border: rgba(245, 208, 138, 0.22);
+  --glass-hover: rgba(245, 208, 138, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--frost);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  user-select: none;
+}
+
+/* Full-screen Midnight Winter Canvas */
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Subtle film grain & vignette overlay for fairy-tale depth */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    circle at 50% 48%,
+    transparent 45%,
+    rgba(2, 4, 10, 0.55) 100%
+  );
+}
+
+/* Greeting Message Overlay */
+.greeting-container {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  text-align: center;
+  padding: 1rem 1.5rem;
+  max-width: 520px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 2.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.greeting-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Desktop: gracefully positioned beside the tree */
+@media (min-width: 960px) {
+  .greeting-container {
+    right: 7vw;
+    top: 50%;
+    transform: translateY(calc(-50% + 18px));
+    text-align: left;
+  }
+  .greeting-container.visible {
+    transform: translateY(-50%);
+  }
+}
+
+/* Mobile & Tablet: centered elegantly below the upper tree area */
+@media (max-width: 959px) {
+  .greeting-container {
+    left: 50%;
+    bottom: 6.2rem;
+    width: 92%;
+    transform: translate(-50%, 16px);
+  }
+  .greeting-container.visible {
+    transform: translate(-50%, 0);
+  }
+}
+
+.greeting-title {
+  font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  background: linear-gradient(
+    135deg,
+    #fff7e6 0%,
+    var(--gold) 45%,
+    var(--rose-gold) 78%,
+    #fff2d6 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(245, 208, 138, 0.35));
+  margin-bottom: 0.65rem;
+}
+
+.greeting-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.8vw, 1.42rem);
+  line-height: 1.55;
+  color: rgba(243, 247, 252, 0.88);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+  margin-bottom: 0.85rem;
+}
+
+.greeting-signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  color: var(--gold);
+  text-shadow: 0 0 16px rgba(245, 208, 138, 0.45);
+  letter-spacing: 0.02em;
+}
+
+.phase-hint {
+  position: fixed;
+  top: 1.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245, 208, 138, 0.62);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  white-space: nowrap;
+}
+
+.phase-hint.show {
+  opacity: 1;
+}
+
+/* Sleek Glassmorphic Control Bar */
+.control-bar {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.6rem;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  max-width: 96vw;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.control-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.ctrl-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(243, 247, 252, 0.9);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  white-space: nowrap;
+  transition: background 0.25s ease, border-color 0.25s ease,
+    color 0.25s ease, transform 0.15s ease;
+}
+
+.ctrl-btn:hover {
+  background: var(--glass-hover);
+  border-color: rgba(245, 208, 138, 0.3);
+  color: #fff6e0;
+}
+
+.ctrl-btn:active {
+  transform: scale(0.96);
+}
+
+.ctrl-btn.active {
+  background: rgba(245, 208, 138, 0.18);
+  border-color: rgba(245, 208, 138, 0.45);
+  color: var(--gold);
+}
+
+.ctrl-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+.ctrl-btn.playing svg {
+  animation: musicPulse 1.8s ease-in-out infinite;
+}
+
+.ctrl-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(245, 208, 138, 0.2);
+  flex-shrink: 0;
+}
+
+/* Personalize Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(3, 6, 14, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(11, 19, 36, 0.92);
+  border: 1px solid rgba(245, 208, 138, 0.3);
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.3s ease;
+}
+
+.modal-backdrop.open .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.modal-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.35rem;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.modal-desc {
+  font-size: 0.98rem;
+  color: rgba(243, 247, 252, 0.72);
+  margin-bottom: 1.25rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 208, 138, 0.8);
+  margin-bottom: 0.35rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  background: rgba(4, 8, 18, 0.7);
+  border: 1px solid rgba(245, 208, 138, 0.22);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  color: var(--frost);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--gold);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.btn-secondary,
+.btn-primary {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  padding: 0.52rem 1.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(243, 247, 252, 0.25);
+  color: var(--frost);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #f5d08a, #d89b48);
+  border: 1px solid #f7dc9f;
+  color: #090d16;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 18px rgba(245, 208, 138, 0.4);
+}
+
+/* Toast Notification (replaces alert()) */
+.toast {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 40;
+  padding: 0.65rem 1.15rem;
+  border-radius: 12px;
+  background: rgba(11, 19, 36, 0.9);
+  border: 1px solid rgba(245, 208, 138, 0.35);
+  color: var(--gold);
+  font-size: 0.95rem;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
